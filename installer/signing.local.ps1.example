@@ -1,0 +1,15 @@
+# Copie este archivo a signing.local.ps1. Ese archivo está ignorado por git.
+# No guarde aquí la contraseña del certificado en un repositorio.
+#
+# SmartScreen solo deja de advertir con un certificado de firma de código
+# emitido por una entidad pública. Una directiva de grupo puede aceptar
+# un certificado de la CA interna si ese certificado también se distribuye
+# en "Publicadores de confianza".
+
+$env:SIGN_PFX = "C:\certs\SystemInfoReporter.pfx"
+$env:SIGN_PFX_PASSWORD = ""
+
+# Alternativa si el certificado ya está en el almacén personal del usuario:
+# $env:SIGN_THUMBPRINT = "ABCDEF1234567890ABCDEF1234567890ABCDEF12"
+
+$env:SIGN_TIMESTAMP_URL = "http://timestamp.digicert.com"

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.idea/
+*.log
+*.pfx
+installer/.tools/
+installer/signing.local.ps1

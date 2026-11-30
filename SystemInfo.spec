@@ -5,8 +5,8 @@ a = Analysis(
     ['InfoSystem_GUI.py'],
     pathex=[],
     binaries=[],
-    datas=[],
-    hiddenimports=[],
+    datas=[('systeminfo.png', '.'), ('SysInf.ico', '.')],
+    hiddenimports=['win32timezone', 'win32com', 'pythoncom', 'wmi', 'win32net', 'win32security'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -36,4 +36,5 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon=['SysInf.ico'],
+    version='version_info.txt',
 )

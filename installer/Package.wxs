@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="System Info Reporter"
+      Manufacturer="Ez07-Code"
+      Version="$(var.ProductVersion)"
+      UpgradeCode="6C82FA74-1B6F-5E2C-A37C-B4370A7BCF3A"
+      Scope="perMachine"
+      Language="1033"
+      InstallerVersion="500">
+
+    <SummaryInformation Description="Inventario local de hardware y software para Windows" />
+
+    <MajorUpgrade
+        AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="Ya está instalada una versión más reciente de System Info Reporter." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Launch Condition="VersionNT64 &gt;= 1000" Message="System Info Reporter requiere Windows 10 o Windows 11 de 64 bits." />
+
+    <Icon Id="AppIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Feature Id="Main" Title="System Info Reporter" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="AppComponents" />
+    </Feature>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="System Info Reporter" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="System Info Reporter" />
+    </StandardDirectory>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="AppComponents">
+      <Component Id="SystemInfoExe" Directory="INSTALLFOLDER" Guid="CD689E1A-018B-50BB-9509-A759D0C9F7B8">
+        <File Id="SystemInfoExe" Source="$(var.ExePath)" KeyPath="yes" />
+      </Component>
+      <Component Id="StartMenuShortcut" Directory="AppMenuFolder" Guid="F3A91C27-6D4E-4A15-8C72-0B5E9D1A4C88">
+        <Shortcut
+            Id="ApplicationShortcut"
+            Name="System Info Reporter"
+            Description="Inventario local de hardware y software"
+            Target="[INSTALLFOLDER]SystemInfo.exe"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="AppIcon" />
+        <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+        <RegistryValue
+            Root="HKLM"
+            Key="Software\SystemInfoReporter"
+            Name="Installed"
+            Type="integer"
+            Value="1"
+            KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>
