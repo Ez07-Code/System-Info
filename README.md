@@ -6,10 +6,6 @@ Inventario local de hardware y software para Windows. La ventana está hecha con
 
 ![Ventana principal](docs/capturas/ventana.png)
 
-El icono de la aplicación aparece en la barra de título, junto al nombre, y también en `SystemInfo.exe`.
-
-![Icono en la barra de título](docs/capturas/titulo.png)
-
 ## Qué recopila
 
 - Equipo: fabricante, modelo, tipo, UUID y etiqueta SMBIOS.
@@ -88,7 +84,7 @@ Un certificado de la CA interna vale para una directiva de grupo solo si tambié
 
 ## Ejecutable único
 
-El archivo único queda en `dist\SystemInfo.exe`. Lleva el icono `SysInf.ico`, generado desde `systeminfo.png`, y el copyright de Ez07-Code en las propiedades del archivo.
+El archivo único queda en `dist\SystemInfo.exe`. Lleva el icono `SysInf.ico`, generado desde `systeminfo.png`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build.ps1
